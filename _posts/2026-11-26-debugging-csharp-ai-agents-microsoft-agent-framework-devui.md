@@ -89,7 +89,7 @@ if (app.Environment.IsDevelopment())
 ### Step 3: Launching and Inspecting
 
 1. Start the application using dotnet run or the IDE debugger.
-2. Open a browser and navigate to https://localhost:<port>/devui.
+2. Open a browser and navigate to https://localhost:&lt;port&gt;/devui.
 3. Pick ops-assistant from the agent selector dropdown.
 4. Send a test prompt like "How are the servers looking right now?"
 
