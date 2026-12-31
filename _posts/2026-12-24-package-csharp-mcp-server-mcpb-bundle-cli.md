@@ -14,7 +14,7 @@ Building an MCP server in C# is straightforward, but distributing it often creat
 
 Let's see how we can automate this entire workflow from the CLI using the mcpb.cli .NET global tool.
 
-## Installing the MCPB CLI Tool
+### Installing the MCPB CLI Tool
 
 First, we need to install the mcpb.cli .NET global tool, which handles manifest initialization and bundle validation. Run the following command in your terminal:
 
@@ -22,7 +22,7 @@ First, we need to install the mcpb.cli .NET global tool, which handles manifest 
 dotnet tool install -g mcpb.cli
 ```
 
-## Publishing a Self-Contained Binary
+### Publishing a Self-Contained Binary
 
 Since end users might not have the exact .NET runtime installed on their machines, we should publish our C# MCP server as a self-contained executable. Let's publish the project into a dedicated `./bundle/server` staging folder:
 
@@ -33,7 +33,7 @@ dotnet publish -c Release -r win-x64 --self-contained true -o ./bundle/server
 (Note: You can swap win-x64 for osx-arm64 or linux-x64 depending on the target operating system).
 
 
-## Initializing and Configuring manifest.json
+### Initializing and Configuring manifest.json
 
 Next, navigate into the bundle folder and generate the manifest.json file using the CLI:
 
@@ -64,8 +64,7 @@ Open the generated manifest.json file and update the server block so the MCP hos
 
 If you are targeting Windows On-Device Agent Registry (ODR), remember to also include the `_meta.com.microsoft.windows` section with static responses for initialize and `tools/list`.
 
-
-## Packing the .mcpb File
+### Packing the .mcpb File
 
 Finally, run the pack command from inside the bundle directory to validate the manifest and generate the final archive:
 
